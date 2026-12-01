@@ -91,12 +91,12 @@ nav a:hover {
     background: #dce9f7;
 }
 
-section {
+.sayfa-bolumu {
     padding: 70px 8%;
     text-align: center;
 }
 
-h2 {
+.sayfa-bolumu h2 {
     color: #102b50;
     font-size: 30px;
     margin-bottom: 18px;
@@ -137,10 +137,8 @@ h2 {
 
 /* Sancaktepe Devam Eden Şantiye Slayt Alanı */
 .adib-santiye-bolumu {
-    --card: #1e293b;
-    --accent: #f59e0b;
     max-width: 1080px;
-    margin: 48px auto 0;
+    margin: 56px auto 0;
     padding: 0 16px;
     text-align: left;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -148,7 +146,7 @@ h2 {
 
 .adib-santiye-bolumu .ust-baslik {
     margin-bottom: 20px;
-    border-left: 4px solid var(--accent);
+    border-left: 4px solid #f59e0b;
     padding-left: 14px;
 }
 
@@ -157,7 +155,7 @@ h2 {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--accent);
+    color: #d97706;
     margin-bottom: 6px;
 }
 
@@ -181,13 +179,16 @@ h2 {
     height: 520px;
     border-radius: 14px;
     overflow: hidden;
-    background: var(--card);
+    background: #1e293b;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 }
 
 .adib-santiye-bolumu .slayt {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.55s ease, visibility 0.55s ease;
@@ -209,7 +210,10 @@ h2 {
 .adib-santiye-bolumu .slayt::after {
     content: "";
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     background: linear-gradient(
         to top,
         rgba(15, 23, 42, 0.92) 0%,
@@ -231,7 +235,7 @@ h2 {
 
 .adib-santiye-bolumu .yazi-rozet {
     display: inline-block;
-    background: var(--accent);
+    background: #f59e0b;
     color: #0f172a;
     font-size: 12px;
     font-weight: 700;
@@ -276,9 +280,9 @@ h2 {
 }
 
 .adib-santiye-bolumu .ok-buton:hover {
-    background: var(--accent);
+    background: #f59e0b;
     color: #0f172a;
-    border-color: var(--accent);
+    border-color: #f59e0b;
 }
 
 .adib-santiye-bolumu .ok-onceki {
@@ -311,7 +315,7 @@ h2 {
 
 .adib-santiye-bolumu .nokta.aktif {
     width: 28px;
-    background: var(--accent);
+    background: #f59e0b;
 }
 
 /* Göztepe Dış Cephe Slayt Alanı */
@@ -368,7 +372,10 @@ h2 {
 
 .goztepe-bolumu .slide {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
@@ -389,7 +396,10 @@ h2 {
 
 .goztepe-bolumu .slide-overlay {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     z-index: 2;
     background: linear-gradient(
         to top,
@@ -599,7 +609,7 @@ footer {
         padding: 75px 7%;
     }
 
-    section {
+    .sayfa-bolumu {
         padding: 55px 7%;
     }
 }
@@ -637,7 +647,7 @@ footer {
     </a>
 </div>
 
-<section id="hakkimizda">
+<div class="sayfa-bolumu" id="hakkimizda">
     <h2>Hakkımızda</h2>
 
     <p class="intro">
@@ -649,9 +659,9 @@ footer {
         bir araya getirerek müşterilerimize güvenilir
         çözümler sunuyoruz.
     </p>
-</section>
+</div>
 
-<section class="services" id="hizmetler">
+<div class="sayfa-bolumu services" id="hizmetler">
     <h2>Hizmetlerimiz</h2>
 
     <p class="intro">
@@ -776,13 +786,13 @@ footer {
                 </div>
             </div>
 
-            <button class="ok-buton ok-onceki" id="oncekiBtn" aria-label="Önceki fotoğraf">&#8249;</button>
-            <button class="ok-buton ok-sonraki" id="sonrakiBtn" aria-label="Sonraki fotoğraf">&#8250;</button>
+            <button type="button" class="ok-buton ok-onceki" id="oncekiBtn" aria-label="Önceki fotoğraf">&#8249;</button>
+            <button type="button" class="ok-buton ok-sonraki" id="sonrakiBtn" aria-label="Sonraki fotoğraf">&#8250;</button>
 
             <div class="noktalar" id="noktalarAlani"></div>
         </div>
     </div>
-</section>
+</div>
 
 <div class="goztepe-bolumu" id="goztepe-projesi">
     <div class="project-header">
@@ -836,14 +846,14 @@ footer {
             </div>
         </div>
 
-        <button class="nav-btn prev-btn" id="goztepeOnceki" aria-label="Önceki">&#10094;</button>
-        <button class="nav-btn next-btn" id="goztepeSonraki" aria-label="Sonraki">&#10095;</button>
+        <button type="button" class="nav-btn prev-btn" id="goztepeOnceki" aria-label="Önceki">&#10094;</button>
+        <button type="button" class="nav-btn next-btn" id="goztepeSonraki" aria-label="Sonraki">&#10095;</button>
 
         <div class="dots-container" id="dots"></div>
     </div>
 </div>
 
-<section class="why">
+<div class="sayfa-bolumu why">
     <h2>Neden Adib Yapı İnşaat?</h2>
 
     <div class="why-list">
@@ -877,9 +887,9 @@ footer {
         </div>
 
     </div>
-</section>
+</div>
 
-<section class="contact" id="iletisim">
+<div class="sayfa-bolumu contact" id="iletisim">
     <h2>Bizimle İletişime Geçin</h2>
 
     <p>
@@ -907,7 +917,7 @@ footer {
        rel="noopener noreferrer">
         WhatsApp'tan İletişime Geç
     </a>
-</section>
+</div>
 
 </main>
 
@@ -926,7 +936,7 @@ footer {
 </a>
 
 <script>
-(function () {
+document.addEventListener("DOMContentLoaded", function () {
     // 1. Sancaktepe Yenidoğan Şantiye Slaytı
     const slaytlar = document.querySelectorAll("#santiyeSlayt .slayt");
     const oncekiBtn = document.getElementById("oncekiBtn");
@@ -937,49 +947,59 @@ footer {
     let aktifIndex = 0;
     let otomatikGecis;
 
-    slaytlar.forEach((_, index) => {
-        const nokta = document.createElement("button");
-        nokta.type = "button";
-        nokta.classList.add("nokta");
-        nokta.setAttribute("aria-label", `${index + 1}. slayta git`);
-        if (index === 0) nokta.classList.add("aktif");
-        nokta.addEventListener("click", () => {
-            slaytGoster(index);
-            otomatikGecisiYenile();
+    if (slaytlar.length > 0 && noktalarAlani) {
+        slaytlar.forEach((_, index) => {
+            const nokta = document.createElement("button");
+            nokta.type = "button";
+            nokta.classList.add("nokta");
+            nokta.setAttribute("aria-label", `${index + 1}. slayta git`);
+            if (index === 0) nokta.classList.add("aktif");
+            nokta.addEventListener("click", () => {
+                slaytGoster(index);
+                otomatikGecisiYenile();
+            });
+            noktalarAlani.appendChild(nokta);
         });
-        noktalarAlani.appendChild(nokta);
-    });
 
-    const noktalar = document.querySelectorAll("#noktalarAlani .nokta");
+        const noktalar = document.querySelectorAll("#noktalarAlani .nokta");
 
-    function slaytGoster(index) {
-        aktifIndex = (index + slaytlar.length) % slaytlar.length;
-        slaytlar.forEach((slayt, i) => slayt.classList.toggle("aktif", i === aktifIndex));
-        noktalar.forEach((nokta, i) => nokta.classList.toggle("aktif", i === aktifIndex));
-    }
+        function slaytGoster(index) {
+            aktifIndex = (index + slaytlar.length) % slaytlar.length;
+            slaytlar.forEach((slayt, i) => slayt.classList.toggle("aktif", i === aktifIndex));
+            noktalar.forEach((nokta, i) => nokta.classList.toggle("aktif", i === aktifIndex));
+        }
 
-    function otomatikGecisiBaslat() {
-        otomatikGecis = setInterval(() => slaytGoster(aktifIndex + 1), 4500);
-    }
+        function otomatikGecisiBaslat() {
+            clearInterval(otomatikGecis);
+            otomatikGecis = setInterval(() => slaytGoster(aktifIndex + 1), 4500);
+        }
 
-    function otomatikGecisiYenile() {
-        clearInterval(otomatikGecis);
+        function otomatikGecisiYenile() {
+            clearInterval(otomatikGecis);
+            otomatikGecisiBaslat();
+        }
+
+        if (oncekiBtn) {
+            oncekiBtn.addEventListener("click", () => {
+                slaytGoster(aktifIndex - 1);
+                otomatikGecisiYenile();
+            });
+        }
+
+        if (sonrakiBtn) {
+            sonrakiBtn.addEventListener("click", () => {
+                slaytGoster(aktifIndex + 1);
+                otomatikGecisiYenile();
+            });
+        }
+
+        if (cerceve) {
+            cerceve.addEventListener("mouseenter", () => clearInterval(otomatikGecis));
+            cerceve.addEventListener("mouseleave", otomatikGecisiBaslat);
+        }
+
         otomatikGecisiBaslat();
     }
-
-    oncekiBtn.addEventListener("click", () => {
-        slaytGoster(aktifIndex - 1);
-        otomatikGecisiYenile();
-    });
-
-    sonrakiBtn.addEventListener("click", () => {
-        slaytGoster(aktifIndex + 1);
-        otomatikGecisiYenile();
-    });
-
-    cerceve.addEventListener("mouseenter", () => clearInterval(otomatikGecis));
-    cerceve.addEventListener("mouseleave", otomatikGecisiBaslat);
-    otomatikGecisiBaslat();
 
     // 2. Göztepe Dış Cephe Slaytı
     const slides = document.querySelectorAll("#slider .slide");
@@ -991,51 +1011,62 @@ footer {
     let currentIndex = 0;
     let autoPlayInterval;
 
-    slides.forEach((_, index) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.classList.add("dot");
-        dot.setAttribute("aria-label", `${index + 1}. Göztepe slaytına git`);
-        if (index === 0) dot.classList.add("active");
-        dot.addEventListener("click", () => goToSlide(index));
-        dotsContainer.appendChild(dot);
-    });
+    if (slides.length > 0 && dotsContainer) {
+        slides.forEach((_, index) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.classList.add("dot");
+            dot.setAttribute("aria-label", `${index + 1}. Göztepe slaytına git`);
+            if (index === 0) dot.classList.add("active");
+            dot.addEventListener("click", () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
 
-    const dots = document.querySelectorAll("#dots .dot");
+        const dots = document.querySelectorAll("#dots .dot");
 
-    function updateSlider() {
-        slides.forEach((slide, idx) => slide.classList.toggle("active", idx === currentIndex));
-        dots.forEach((dot, idx) => dot.classList.toggle("active", idx === currentIndex));
-    }
+        function updateSlider() {
+            slides.forEach((slide, idx) => slide.classList.toggle("active", idx === currentIndex));
+            dots.forEach((dot, idx) => dot.classList.toggle("active", idx === currentIndex));
+        }
 
-    function changeSlide(direction) {
-        currentIndex = (currentIndex + direction + slides.length) % slides.length;
-        updateSlider();
-        resetAutoPlay();
-    }
+        function changeSlide(direction) {
+            currentIndex = (currentIndex + direction + slides.length) % slides.length;
+            updateSlider();
+            resetAutoPlay();
+        }
 
-    function goToSlide(index) {
-        currentIndex = index;
-        updateSlider();
-        resetAutoPlay();
-    }
+        function goToSlide(index) {
+            currentIndex = index;
+            updateSlider();
+            resetAutoPlay();
+        }
 
-    function startAutoPlay() {
-        autoPlayInterval = setInterval(() => changeSlide(1), 5000);
-    }
+        function startAutoPlay() {
+            clearInterval(autoPlayInterval);
+            autoPlayInterval = setInterval(() => changeSlide(1), 5000);
+        }
 
-    function resetAutoPlay() {
-        clearInterval(autoPlayInterval);
+        function resetAutoPlay() {
+            clearInterval(autoPlayInterval);
+            startAutoPlay();
+        }
+
+        if (goztepeOnceki) {
+            goztepeOnceki.addEventListener("click", () => changeSlide(-1));
+        }
+
+        if (goztepeSonraki) {
+            goztepeSonraki.addEventListener("click", () => changeSlide(1));
+        }
+
+        if (slider) {
+            slider.addEventListener("mouseenter", () => clearInterval(autoPlayInterval));
+            slider.addEventListener("mouseleave", startAutoPlay);
+        }
+
         startAutoPlay();
     }
-
-    goztepeOnceki.addEventListener("click", () => changeSlide(-1));
-    goztepeSonraki.addEventListener("click", () => changeSlide(1));
-
-    slider.addEventListener("mouseenter", () => clearInterval(autoPlayInterval));
-    slider.addEventListener("mouseleave", startAutoPlay);
-    startAutoPlay();
-})();
+});
 </script>
 
 </body>
