@@ -241,6 +241,82 @@ footer {
         <a href="#anasayfa">Ana Sayfa</a>
         <a href="#hakkimizda">Hakkımızda</a>
         <a href="#hizmetler">Hizmetler</a>
+        <section id="goztepe-dis-cephe" style="max-width: 820px; margin: 32px auto; font-family: Arial, sans-serif;">
+  <h2 style="margin-bottom: 6px; color: #1f2937;">İstanbul Göztepe Dış Cephe Uygulaması</h2>
+  <p style="margin: 0 0 16px; color: #4b5563; line-height: 1.5;">
+    İstanbul Göztepe bölgesinde gerçekleştirdiğimiz dış cephe uygulama sürecinden kareler. Slaytı çevirmek için okları veya alttaki noktaları kullanabilirsiniz.
+  </p>
+
+  <div style="position: relative; border-radius: 12px; overflow: hidden; background: #111827; box-shadow: 0 6px 20px rgba(0,0,0,0.12);">
+    <img id="slayt-gorsel" src="45a1f597-f40e-4ced-9d37-cb53ae82779c.jpeg" alt="İstanbul Göztepe dış cephe projesi" style="width: 100%; height: 420px; object-fit: cover; display: block;" />
+
+    <button type="button" onclick="slaytDegistir(-1)" aria-label="Önceki fotoğraf" style="position: absolute; top: 50%; left: 12px; transform: translateY(-50%); width: 42px; height: 42px; border: none; border-radius: 50%; background: rgba(17, 24, 39, 0.72); color: #ffffff; font-size: 22px; cursor: pointer;">
+      &#8249;
+    </button>
+
+    <button type="button" onclick="slaytDegistir(1)" aria-label="Sonraki fotoğraf" style="position: absolute; top: 50%; right: 12px; transform: translateY(-50%); width: 42px; height: 42px; border: none; border-radius: 50%; background: rgba(17, 24, 39, 0.72); color: #ffffff; font-size: 22px; cursor: pointer;">
+      &#8250;
+    </button>
+
+    <div style="position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; background: rgba(17, 24, 39, 0.55); padding: 6px 12px; border-radius: 999px;">
+      <button type="button" class="slayt-nokta" onclick="slaytaGit(0)" aria-label="1. fotoğraf" style="width: 10px; height: 10px; border: none; border-radius: 50%; background: #ffffff; cursor: pointer; padding: 0;"></button>
+      <button type="button" class="slayt-nokta" onclick="slaytaGit(1)" aria-label="2. fotoğraf" style="width: 10px; height: 10px; border: none; border-radius: 50%; background: rgba(255,255,255,0.45); cursor: pointer; padding: 0;"></button>
+      <button type="button" class="slayt-nokta" onclick="slaytaGit(2)" aria-label="3. fotoğraf" style="width: 10px; height: 10px; border: none; border-radius: 50%; background: rgba(255,255,255,0.45); cursor: pointer; padding: 0;"></button>
+      <button type="button" class="slayt-nokta" onclick="slaytaGit(3)" aria-label="4. fotoğraf" style="width: 10px; height: 10px; border: none; border-radius: 50%; background: rgba(255,255,255,0.45); cursor: pointer; padding: 0;"></button>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 14px; color: #4b5563;">
+    <span id="slayt-aciklama">Göztepe Dış Cephe — Fotoğraf 1 / 4</span>
+    <span>Konum: İstanbul / Göztepe</span>
+  </div>
+</section>
+
+<script>
+  const goztepeFotolar = [
+    {
+      src: "45a1f597-f40e-4ced-9d37-cb53ae82779c.jpeg",
+      aciklama: "Göztepe Dış Cephe — Fotoğraf 1 / 4"
+    },
+    {
+      src: "95c83237-5699-42cc-bae7-68b89abf962c.jpeg",
+      aciklama: "Göztepe Dış Cephe — Fotoğraf 2 / 4"
+    },
+    {
+      src: "b0003193-97f5-4027-9b00-c8258110227a.jpeg",
+      aciklama: "Göztepe Dış Cephe — Fotoğraf 3 / 4"
+    },
+    {
+      src: "f8307f8e-6e2b-4f04-8788-ba43575e7840.jpeg",
+      aciklama: "Göztepe Dış Cephe — Fotoğraf 4 / 4"
+    }
+  ];
+
+  let aktifSlayt = 0;
+
+  function slaytaGuncelle() {
+    const gorsel = document.getElementById("slayt-gorsel");
+    const aciklama = document.getElementById("slayt-aciklama");
+    const noktalar = document.querySelectorAll(".slayt-nokta");
+
+    gorsel.src = goztepeFotolar[aktifSlayt].src;
+    aciklama.textContent = goztepeFotolar[aktifSlayt].aciklama;
+
+    noktalar.forEach((nokta, index) => {
+      nokta.style.background = index === aktifSlayt ? "#ffffff" : "rgba(255,255,255,0.45)";
+    });
+  }
+
+  function slaytDegistir(yon) {
+    aktifSlayt = (aktifSlayt + yon + goztepeFotolar.length) % goztepeFotolar.length;
+    slaytaGuncelle();
+  }
+
+  function slaytaGit(indeks) {
+    aktifSlayt = indeks;
+    slaytaGuncelle();
+  }
+</script>
         <a href="#iletisim">İletişim</a>
     </nav>
 </header>
