@@ -277,6 +277,347 @@ footer {
 
 <section class="services" id="hizmetler">
     <h2>Hizmetlerimiz</h2>
+    <style>
+  .adib-santiye-bolumu {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --accent: #f59e0b;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    max-width: 1080px;
+    margin: 24px auto;
+    padding: 0 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+  }
+
+  .adib-santiye-bolumu * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .adib-santiye-bolumu .ust-baslik {
+    margin-bottom: 20px;
+    border-left: 4px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  .adib-santiye-bolumu .ust-baslik .etiket {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .adib-santiye-bolumu .ust-baslik h2 {
+    font-size: clamp(22px, 3.5vw, 32px);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .adib-santiye-bolumu .ust-baslik p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .adib-santiye-bolumu .slayt-cerceve {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--card);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .adib-santiye-bolumu .slayt {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+  }
+
+  .adib-santiye-bolumu .slayt.aktif {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+  }
+
+  .adib-santiye-bolumu .slayt img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .adib-santiye-bolumu .slayt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(15, 23, 42, 0.92) 0%,
+      rgba(15, 23, 42, 0.45) 48%,
+      rgba(15, 23, 42, 0.15) 100%
+    );
+    pointer-events: none;
+  }
+
+  .adib-santiye-bolumu .yazi-alani {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px 32px 58px;
+    max-width: 760px;
+  }
+
+  .adib-santiye-bolumu .yazi-rozet {
+    display: inline-block;
+    background: var(--accent);
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .adib-santiye-bolumu .yazi-alani h3 {
+    font-size: clamp(20px, 2.8vw, 28px);
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.25;
+    color: #ffffff;
+  }
+
+  .adib-santiye-bolumu .yazi-alani p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #e2e8f0;
+  }
+
+  .adib-santiye-bolumu .ok-buton {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.65);
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .adib-santiye-bolumu .ok-buton:hover {
+    background: var(--accent);
+    color: #0f172a;
+    border-color: var(--accent);
+  }
+
+  .adib-santiye-bolumu .ok-onceki {
+    left: 16px;
+  }
+
+  .adib-santiye-bolumu .ok-sonraki {
+    right: 16px;
+  }
+
+  .adib-santiye-bolumu .noktalar {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 10px;
+  }
+
+  .adib-santiye-bolumu .nokta {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+
+  .adib-santiye-bolumu .nokta.aktif {
+    width: 28px;
+    background: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .adib-santiye-bolumu .slayt-cerceve {
+      height: 440px;
+    }
+
+    .adib-santiye-bolumu .yazi-alani {
+      padding: 20px 20px 52px;
+    }
+
+    .adib-santiye-bolumu .ok-buton {
+      width: 38px;
+      height: 38px;
+      font-size: 18px;
+    }
+  }
+</style>
+
+<section class="adib-santiye-bolumu">
+  <div class="ust-baslik">
+    <div class="etiket">Hali Hazırda Devam Eden Şantiyelerimiz</div>
+    <h2>Adib Yapı İnşaat — İstanbul Sancaktepe Yenidoğan Mahallesi</h2>
+    <p>
+      Adib Yapı İnşaat olarak İstanbul Sancaktepe Yenidoğan Mahallesi'nde bulunan inşaatımız tüm hızıyla ve yüksek mühendislik standartlarıyla devam etmektedir.
+    </p>
+  </div>
+
+  <div class="slayt-cerceve" id="santiyeSlayt">
+    <div class="slayt aktif">
+      <img src="IMG_4348.jpeg" alt="Adib Yapı İnşaat Sancaktepe Yenidoğan Şantiyesi" />
+      <div class="yazi-alani">
+        <span class="yazi-rozet">Sancaktepe / Yenidoğan</span>
+        <h3>Devam Eden Şantiyemiz</h3>
+        <p>
+          Adib Yapı İnşaat güvencesiyle İstanbul Sancaktepe Yenidoğan Mahallesi'nde yükselen projemizde saha çalışmalarımız planlı şekilde devam etmektedir.
+        </p>
+      </div>
+    </div>
+
+    <div class="slayt">
+      <img src="IMG_4347.jpeg" alt="Yapısal Sağlamlık ve Kalite" />
+      <div class="yazi-alani">
+        <span class="yazi-rozet">Sağlamlık</span>
+        <h3>Tavizsiz Yapısal Dayanım</h3>
+        <p>
+          Her aşamada standartlara uygun malzeme ve titiz işçilikle uzun ömürlü, güvenli ve sağlam yapılar inşa ediyoruz.
+        </p>
+      </div>
+    </div>
+
+    <div class="slayt">
+      <img src="IMG_4224.jpeg" alt="Şantiye Disiplini ve Kontrol" />
+      <div class="yazi-alani">
+        <span class="yazi-rozet">Disiplin</span>
+        <h3>Sıkı Şantiye ve Süreç Disiplini</h3>
+        <p>
+          İş güvenliği kuralları, günlük saha takibi ve düzenli iş programıyla şantiyemizde yüksek çalışma disiplini sağlıyoruz.
+        </p>
+      </div>
+    </div>
+
+    <div class="slayt">
+      <img src="IMG_4222.jpeg" alt="Depreme Dayanıklı İnşaat" />
+      <div class="yazi-alani">
+        <span class="yazi-rozet">Depreme Dayanıklılık</span>
+        <h3>Güncel Yönetmeliklere Tam Uyum</h3>
+        <p>
+          Depreme dayanıklılığı ön planda tutan taşıyıcı sistem ve mühendislik yaklaşımıyla güvenli yaşam alanları üretiyoruz.
+        </p>
+      </div>
+    </div>
+
+    <div class="slayt">
+      <img src="97833e74-3b17-4bc9-89b7-a865a05820e8.jpeg" alt="Adib Yapı İnşaat Güven ve İstikrar" />
+      <div class="yazi-alani">
+        <span class="yazi-rozet">Adib Yapı İnşaat</span>
+        <h3>Güvenle Yükselen Gelecek</h3>
+        <p>
+          Sağlamlık, disiplin ve depreme dayanıklılık ilkelerimizle Sancaktepe Yenidoğan'daki inşaatımızı kararlılıkla sürdürüyoruz.
+        </p>
+      </div>
+    </div>
+
+    <button class="ok-buton ok-onceki" id="oncekiBtn" aria-label="Önceki fotoğraf">&#8249;</button>
+    <button class="ok-buton ok-sonraki" id="sonrakiBtn" aria-label="Sonraki fotoğraf">&#8250;</button>
+
+    <div class="noktalar" id="noktalarAlani"></div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const slaytlar = document.querySelectorAll("#santiyeSlayt .slayt");
+    const oncekiBtn = document.getElementById("oncekiBtn");
+    const sonrakiBtn = document.getElementById("sonrakiBtn");
+    const noktalarAlani = document.getElementById("noktalarAlani");
+    const cerceve = document.getElementById("santiyeSlayt");
+
+    let aktifIndex = 0;
+    let otomatikGecis;
+
+    slaytlar.forEach((_, index) => {
+      const nokta = document.createElement("button");
+      nokta.classList.add("nokta");
+      nokta.setAttribute("aria-label", `${index + 1}. slayta git`);
+      if (index === 0) nokta.classList.add("aktif");
+      nokta.addEventListener("click", () => {
+        slaytGoster(index);
+        otomatikGecisiYenile();
+      });
+      noktalarAlani.appendChild(nokta);
+    });
+
+    const noktalar = document.querySelectorAll("#noktalarAlani .nokta");
+
+    function slaytGoster(index) {
+      aktifIndex = (index + slaytlar.length) % slaytlar.length;
+
+      slaytlar.forEach((slayt, i) => {
+        slayt.classList.toggle("aktif", i === aktifIndex);
+      });
+
+      noktalar.forEach((nokta, i) => {
+        nokta.classList.toggle("aktif", i === aktifIndex);
+      });
+    }
+
+    function otomatikGecisiBaslat() {
+      otomatikGecis = setInterval(() => {
+        slaytGoster(aktifIndex + 1);
+      }, 4500);
+    }
+
+    function otomatikGecisiYenile() {
+      clearInterval(otomatikGecis);
+      otomatikGecisiBaslat();
+    }
+
+    oncekiBtn.addEventListener("click", () => {
+      slaytGoster(aktifIndex - 1);
+      otomatikGecisiYenile();
+    });
+
+    sonrakiBtn.addEventListener("click", () => {
+      slaytGoster(aktifIndex + 1);
+      otomatikGecisiYenile();
+    });
+
+    cerceve.addEventListener("mouseenter", () => clearInterval(otomatikGecis));
+    cerceve.addEventListener("mouseleave", otomatikGecisiBaslat);
+
+    otomatikGecisiBaslat();
+  })();
+</script>
     <!DOCTYPE html>
 <html lang="tr">
 <head>
