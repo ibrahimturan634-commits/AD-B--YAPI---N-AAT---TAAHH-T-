@@ -240,83 +240,7 @@ footer {
     <nav>
         <a href="#anasayfa">Ana Sayfa</a>
         <a href="#hakkimizda">Hakkımızda</a>
-        <a href="#hizmetler">Hizmetler</a>
-        <section id="goztepe-dis-cephe" style="max-width: 820px; margin: 32px auto; font-family: Arial, sans-serif;">
-  <h2 style="margin-bottom: 6px; color: #1f2937;">İstanbul Göztepe Dış Cephe Uygulaması</h2>
-  <p style="margin: 0 0 16px; color: #4b5563; line-height: 1.5;">
-    İstanbul Göztepe bölgesinde gerçekleştirdiğimiz dış cephe uygulama sürecinden kareler. Slaytı çevirmek için okları veya alttaki noktaları kullanabilirsiniz.
-  </p>
-
-  <div style="position: relative; border-radius: 12px; overflow: hidden; background: #111827; box-shadow: 0 6px 20px rgba(0,0,0,0.12);">
-    <img id="slayt-gorsel" src="45a1f597-f40e-4ced-9d37-cb53ae82779c.jpeg" alt="İstanbul Göztepe dış cephe projesi" style="width: 100%; height: 420px; object-fit: cover; display: block;" />
-
-    <button type="button" onclick="slaytDegistir(-1)" aria-label="Önceki fotoğraf" style="position: absolute; top: 50%; left: 12px; transform: translateY(-50%); width: 42px; height: 42px; border: none; border-radius: 50%; background: rgba(17, 24, 39, 0.72); color: #ffffff; font-size: 22px; cursor: pointer;">
-      &#8249;
-    </button>
-
-    <button type="button" onclick="slaytDegistir(1)" aria-label="Sonraki fotoğraf" style="position: absolute; top: 50%; right: 12px; transform: translateY(-50%); width: 42px; height: 42px; border: none; border-radius: 50%; background: rgba(17, 24, 39, 0.72); color: #ffffff; font-size: 22px; cursor: pointer;">
-      &#8250;
-    </button>
-
-    <div style="position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; background: rgba(17, 24, 39, 0.55); padding: 6px 12px; border-radius: 999px;">
-      <button type="button" class="slayt-nokta" onclick="slaytaGit(0)" aria-label="1. fotoğraf" style="width: 10px; height: 10px; border: none; border-radius: 50%; background: #ffffff; cursor: pointer; padding: 0;"></button>
-      <button type="button" class="slayt-nokta" onclick="slaytaGit(1)" aria-label="2. fotoğraf" style="width: 10px; height: 10px; border: none; border-radius: 50%; background: rgba(255,255,255,0.45); cursor: pointer; padding: 0;"></button>
-      <button type="button" class="slayt-nokta" onclick="slaytaGit(2)" aria-label="3. fotoğraf" style="width: 10px; height: 10px; border: none; border-radius: 50%; background: rgba(255,255,255,0.45); cursor: pointer; padding: 0;"></button>
-      <button type="button" class="slayt-nokta" onclick="slaytaGit(3)" aria-label="4. fotoğraf" style="width: 10px; height: 10px; border: none; border-radius: 50%; background: rgba(255,255,255,0.45); cursor: pointer; padding: 0;"></button>
-    </div>
-  </div>
-
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 14px; color: #4b5563;">
-    <span id="slayt-aciklama">Göztepe Dış Cephe — Fotoğraf 1 / 4</span>
-    <span>Konum: İstanbul / Göztepe</span>
-  </div>
-</section>
-
-<script>
-  const goztepeFotolar = [
-    {
-      src: "45a1f597-f40e-4ced-9d37-cb53ae82779c.jpeg",
-      aciklama: "Göztepe Dış Cephe — Fotoğraf 1 / 4"
-    },
-    {
-      src: "95c83237-5699-42cc-bae7-68b89abf962c.jpeg",
-      aciklama: "Göztepe Dış Cephe — Fotoğraf 2 / 4"
-    },
-    {
-      src: "b0003193-97f5-4027-9b00-c8258110227a.jpeg",
-      aciklama: "Göztepe Dış Cephe — Fotoğraf 3 / 4"
-    },
-    {
-      src: "f8307f8e-6e2b-4f04-8788-ba43575e7840.jpeg",
-      aciklama: "Göztepe Dış Cephe — Fotoğraf 4 / 4"
-    }
-  ];
-
-  let aktifSlayt = 0;
-
-  function slaytaGuncelle() {
-    const gorsel = document.getElementById("slayt-gorsel");
-    const aciklama = document.getElementById("slayt-aciklama");
-    const noktalar = document.querySelectorAll(".slayt-nokta");
-
-    gorsel.src = goztepeFotolar[aktifSlayt].src;
-    aciklama.textContent = goztepeFotolar[aktifSlayt].aciklama;
-
-    noktalar.forEach((nokta, index) => {
-      nokta.style.background = index === aktifSlayt ? "#ffffff" : "rgba(255,255,255,0.45)";
-    });
-  }
-
-  function slaytDegistir(yon) {
-    aktifSlayt = (aktifSlayt + yon + goztepeFotolar.length) % goztepeFotolar.length;
-    slaytaGuncelle();
-  }
-
-  function slaytaGit(indeks) {
-    aktifSlayt = indeks;
-    slaytaGuncelle();
-  }
-</script>
+        <a href="#hizmetler">Hizmetler</a> 
         <a href="#iletisim">İletişim</a>
     </nav>
 </header>
@@ -353,6 +277,321 @@ footer {
 
 <section class="services" id="hizmetler">
     <h2>Hizmetlerimiz</h2>
+    <!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adib Yapı İnşaat | Göztepe Dış Cephe Uygulaması</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #111418;
+      color: #f4f4f4;
+      line-height: 1.6;
+    }
+
+    /* Üst Başlık ve Kurumsal Tanıtım Alanı */
+    .project-header {
+      max-width: 1100px;
+      margin: 40px auto 25px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      background: #d97706;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .project-header h1 {
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .project-header p {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Slayt Gösterisi (Slider) Alanı */
+    .slider-container {
+      position: relative;
+      max-width: 1100px;
+      height: 600px;
+      margin: 0 auto 50px;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      background-color: #000;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Fotoğraf Üzerindeki Karartma ve Yazı Alanı */
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10, 12, 16, 0.9) 0%,
+        rgba(10, 12, 16, 0.35) 45%,
+        rgba(10, 12, 16, 0.05) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 40px;
+    }
+
+    .slide-caption h2 {
+      font-size: 1.75rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+      transform: translateY(15px);
+      opacity: 0;
+      transition: all 0.6s ease 0.2s;
+    }
+
+    .slide-caption p {
+      font-size: 1rem;
+      color: #e2e8f0;
+      max-width: 650px;
+      transform: translateY(15px);
+      opacity: 0;
+      transition: all 0.6s ease 0.35s;
+    }
+
+    .slide.active .slide-caption h2,
+    .slide.active .slide-caption p {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* İleri / Geri Ok Butonları */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(17, 20, 24, 0.65);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      z-index: 10;
+      transition: background 0.3s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn:hover {
+      background: #d97706;
+      border-color: #d97706;
+    }
+
+    .prev-btn { left: 20px; }
+    .next-btn { right: 20px; }
+
+    /* Alt Nokta Göstergeleri */
+    .dots-container {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .dot.active {
+      background: #d97706;
+      transform: scale(1.25);
+    }
+
+    /* Mobil Uyum */
+    @media (max-width: 768px) {
+      .project-header h1 { font-size: 1.6rem; }
+      .slider-container { height: 420px; margin: 0 15px 40px; }
+      .slide-overlay { padding: 25px 20px 50px; }
+      .slide-caption h2 { font-size: 1.3rem; }
+      .slide-caption p { font-size: 0.9rem; }
+      .nav-btn { width: 38px; height: 38px; font-size: 1rem; }
+      .dots-container { right: 50%; transform: translateX(50%); bottom: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Proje Tanıtım Metni -->
+  <section class="project-header">
+    <span class="brand-tag">Adib Yapı İnşaat</span>
+    <h1>Göztepe Dış Cephe Uygulaması</h1>
+    <p>
+      Adib Yapı İnşaat olarak Göztepe’de yer alan yapımızda gerçekleştirdiğimiz dış cephe uygulamasını 
+      estetik çizgiler ve yüksek dayanıklılık standartlarıyla tamamladık. Yapının mimari kimliğini ön plana çıkaran 
+      modern dokunuşlarımızla şehre değer katmaya devam ediyoruz.
+    </p>
+  </section>
+
+  <!-- Slayt Gösterisi -->
+  <div class="slider-container" id="slider">
+    
+    <!-- Slayt 1 -->
+    <div class="slide active">
+      <img src="45a1f597-f40e-4ced-9d37-cb53ae82779c.jpeg" alt="Göztepe Dış Cephe Genel Görünüm" />
+      <div class="slide-overlay">
+        <div class="slide-caption">
+          <h2>Modern Mimari & Estetik Dokunuş</h2>
+          <p>Göztepe projemizde yapının dokusuna uygun, uzun ömürlü ve şık dış cephe kaplama uygulaması.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slayt 2 -->
+    <div class="slide">
+      <img src="95c83237-5699-42cc-bae7-68b89abf962c.jpeg" alt="Dış Cephe Detay Uygulaması" />
+      <div class="slide-overlay">
+        <div class="slide-caption">
+          <h2>Yüksek Yalıtım ve Dayanıklılık</h2>
+          <p>Mevsim koşullarına tam direnç sağlayan malzeme seçimi ve titiz işçilik detayları.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slayt 3 -->
+    <div class="slide">
+      <img src="b0003193-97f5-4027-9b00-c8258110227a.jpeg" alt="Cephe İşçilik ve Uygulama Süreci" />
+      <div class="slide-overlay">
+        <div class="slide-caption">
+          <h2>Kusursuz Yüzey ve Renk Uyumu</h2>
+          <p>Adib Yapı İnşaat kalitesiyle her aşaması özenle planlanan anahtar teslim cephe yenileme.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slayt 4 -->
+    <div class="slide">
+      <img src="f8307f8e-6e2b-4f04-8788-ba43575e7840.jpeg" alt="Göztepe Projesi Tamamlanmış Cephe" />
+      <div class="slide-overlay">
+        <div class="slide-caption">
+          <h2>Değer Katan Yaşam Alanları</h2>
+          <p>Göztepe'nin dokusuna yakışan, prestijli ve güvenli bir dış cephe görünümü.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kontroller -->
+    <button class="nav-btn prev-btn" onclick="changeSlide(-1)" aria-label="Önceki">&#10094;</button>
+    <button class="nav-btn next-btn" onclick="changeSlide(1)" aria-label="Sonraki">&#10095;</button>
+
+    <div class="dots-container" id="dots"></div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots');
+    const slider = document.getElementById('slider');
+    let currentIndex = 0;
+    let autoPlayInterval;
+
+    // Noktaları dinamik oluştur
+    slides.forEach((_, index) => {
+      const dot = document.createElement('span');
+      dot.classList.add('dot');
+      if (index === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function updateSlider() {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentIndex);
+        dots[idx].classList.toggle('active', idx === currentIndex);
+      });
+    }
+
+    function changeSlide(direction) {
+      currentIndex = (currentIndex + direction + slides.length) % slides.length;
+      updateSlider();
+      resetAutoPlay();
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      updateSlider();
+      resetAutoPlay();
+    }
+
+    function startAutoPlay() {
+      autoPlayInterval = setInterval(() => {
+        changeSlide(1);
+      }, 5000); // 5 saniyede bir otomatik geçiş
+    }
+
+    function resetAutoPlay() {
+      clearInterval(autoPlayInterval);
+      startAutoPlay();
+    }
+
+    // Fare üzerine gelince otomatik geçişi durdur
+    slider.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+    slider.addEventListener('mouseleave', startAutoPlay);
+
+    startAutoPlay();
+  </script>
+
+</body>
+</html>
 
     <p class="intro">
         İnşaat projeleriniz için ihtiyaçlarınıza uygun
