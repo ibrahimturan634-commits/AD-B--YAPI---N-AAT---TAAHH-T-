@@ -29,7 +29,7 @@ body {
 header {
     background: #102b50;
     color: white;
-    padding: 22px 7%;
+    padding: 18px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -38,8 +38,23 @@ header {
 }
 
 .logo {
-    font-size: 23px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: white;
+    font-size: 22px;
     font-weight: bold;
+}
+
+.logo-img {
+    height: 48px;
+    width: auto;
+    max-width: 110px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 .logo span {
@@ -595,6 +610,15 @@ footer {
         text-align: center;
     }
 
+    .logo {
+        justify-content: center;
+        font-size: 19px;
+    }
+
+    .logo-img {
+        height: 42px;
+    }
+
     nav {
         width: 100%;
         text-align: center;
@@ -620,9 +644,10 @@ footer {
 <body>
 
 <header>
-    <div class="logo">
-        ADİB <span>YAPI İNŞAAT</span>
-    </div>
+    <a href="#anasayfa" class="logo">
+        <img src="/logo.png" alt="Adib Yapı İnşaat Logo" class="logo-img">
+        <span>ADİB <span>YAPI İNŞAAT</span></span>
+    </a>
 
     <nav>
         <a href="#anasayfa">Ana Sayfa</a>
